@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071a35">
+  <meta name="description" content="CITEX PAY - UPI payment link generator">
+  <title>CITEX PAY | Smart UPI Payments</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="CITEX PAY home"><span class="brand-mark">C</span><span>CITEX <b>PAY</b><small>SMART PAYMENT LINKS</small></span></a>
+    <span class="secure-label"><span class="live-dot"></span> UPI ENABLED</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">SIMPLE · FAST · DIGITAL</div>
+      <h1>Payments, made <em>simple.</em></h1>
+      <p>अपनी UPI ID और रकम डालें। कुछ ही सेकंड में शेयर करने योग्य पेमेंट लिंक तैयार करें।</p>
+      <div class="trust-row"><span>✓ कोई PIN वेबसाइट पर नहीं</span><span>✓ UPI ऐप से भुगतान</span></div>
+    </section>
+
+    <section id="createView" class="panel">
+      <div class="panel-heading"><div><span class="step">01 / CREATE</span><h2>पेमेंट लिंक बनाएँ</h2><p>भुगतान प्राप्त करने की जानकारी भरें।</p></div><span class="heading-icon">↗</span></div>
+      <form id="createForm">
+        <label for="upiId">प्राप्तकर्ता की UPI ID</label>
+        <input id="upiId" name="upiId" type="text" placeholder="name@bank" autocomplete="off" required maxlength="100">
+        <div class="field-grid">
+          <div><label for="amount">रकम (₹)</label><input id="amount" name="amount" type="number" inputmode="decimal" min="1" max="1000000" step="0.01" placeholder="500.00" required></div>
+          <div><label for="payee">प्राप्तकर्ता का नाम</label><input id="payee" name="payee" type="text" placeholder="CITEX" maxlength="50"></div>
+        </div>
+        <label for="note">पेमेंट का विवरण <span class="optional">वैकल्पिक</span></label>
+        <input id="note" name="note" type="text" placeholder="जैसे: Invoice 102" maxlength="80">
+        <button class="primary-btn" type="submit">पेमेंट लिंक बनाएँ <span>→</span></button>
+      </form>
+      <div id="createdResult" class="result hidden" aria-live="polite">
+        <div class="result-title"><span class="success-mark">✓</span><div><b>लिंक तैयार है</b><small>इसे ग्राहक के साथ शेयर करें</small></div></div>
+        <div class="link-box"><span id="generatedUrl"></span><button id="copyLink" type="button" class="copy-btn">कॉपी</button></div>
+        <div class="result-actions"><button id="shareLink" type="button" class="secondary-btn">शेयर करें</button><button id="openPayment" type="button" class="secondary-btn">पेमेंट पेज देखें</button></div>
+        <p class="fine-print">नोट: इस शुरुआती संस्करण में लिंक के विवरण ब्राउज़र में बनते हैं। रकम को सुरक्षित रूप से लॉक करने के लिए सर्वर-साइन किया हुआ लिंक और पेमेंट सत्यापन जोड़ना आवश्यक है।</p>
+      </div>
+    </section>
+
+    <section id="paymentView" class="panel payment-panel hidden">
+      <div class="payment-top"><span class="step">CITEX PAY / PAYMENT REQUEST</span><span class="pending-pill"><i></i> PAYMENT PENDING</span></div>
+      <div class="payee-avatar">C</div>
+      <h2 id="paymentPayee">CITEX</h2>
+      <p class="muted">आपसे यह भुगतान अनुरोध किया गया है</p>
+      <div class="amount-display"><small>भुगतान की रकम</small><strong>₹<span id="paymentAmount">0.00</span></strong><small id="paymentNote"></small></div>
+      <div class="detail-row"><span>UPI ID</span><b id="paymentUpi"></b></div>
+      <a id="payNow" class="primary-btn pay-link" href="#">UPI ऐप से भुगतान करें <span>↗</span></a>
+      <div class="pending-info"><span class="spinner"></span><div><b>भुगतान की पुष्टि बाकी है</b><p>UPI ऐप में भुगतान पूरा करने के बाद यहाँ वापस आएँ।</p></div></div>
+      <p class="fine-print">UPI PIN केवल आपके चुने हुए UPI ऐप में डालें। CITEX PAY कभी भी आपका PIN या OTP नहीं माँगेगा। इस डेमो में बैंक से लाइव भुगतान की पुष्टि उपलब्ध नहीं है, इसलिए यह पेज सफल भुगतान का दावा नहीं करेगा।</p>
+      <button id="backToCreate" type="button" class="text-btn">← नया पेमेंट लिंक बनाएँ</button>
+    </section>
+  </main>
+
+  <footer><span>© 2026 CITEX PAY</span><span>Secure UPI handoff · Never share your UPI PIN</span></footer>
+</body>
+</html>
