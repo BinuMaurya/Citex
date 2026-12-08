@@ -1,0 +1,12 @@
+name = "citex-pay-api"
+main = "src/index.js"
+compatibility_date = "2026-12-09"
+
+[[kv_namespaces]]
+binding = "PAYMENT_LINKS"
+id = "REPLACE_WITH_YOUR_CLOUDFLARE_KV_NAMESPACE_ID"
+
+[vars]
+# Set this to your exact GitHub Pages origin after deployment.
+# Example: https://binumaurya.github.io
+ALLOWED_ORIGIN = "*"
