@@ -24,7 +24,7 @@ export default {
     if (request.method === "OPTIONS") {
       return new Response(null, {status:204,headers:corsHeaders(request,env)});
     }
-    if (!env.PAYMENT_LINKS) return json({error:"Storage binding PAYMENT_LINKS is missing"},500,request,env);
+    if (!env.KV) return json({error:"Storage binding KV is missing"},500,request,env);
 
     if (request.method === "POST" && url.pathname === "/api/links") {
       let body;
@@ -39,13 +39,13 @@ export default {
       }
       const id = crypto.randomUUID().replaceAll("-","");
       const record = {upi,amount:Number(amount.toFixed(2)),name:name || "CITEX",note,createdAt:new Date().toISOString(),status:"pending"};
-      await env.PAYMENT_LINKS.put(id,JSON.stringify(record),{expirationTtl:60*60*24*30});
+      await env.KV.put(id,JSON.stringify(record),{expirationTtl:60*60*24*30});
       return json({id,expiresInDays:30,status:"pending"},201,request,env);
     }
 
     const match = url.pathname.match(/^\/api\/links\/([a-f0-9]{32})$/);
     if (request.method === "GET" && match) {
-      const raw = await env.PAYMENT_LINKS.get(match[1]);
+      const raw = await env.KV.get(match[1]);
       if (!raw) return json({error:"Payment link not found or expired"},404,request,env);
       const record = JSON.parse(raw);
       return json({upi:record.upi,amount:record.amount,name:record.name,note:record.note,status:record.status},200,request,env);
